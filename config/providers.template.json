@@ -1,0 +1,105 @@
+{
+  "_readme": "复制本文件为 config/providers.json 后填写 apiKey（或设置对应环境变量），然后 npm start。也可以用 npm run setup 走向导自动生成。baseUrl 不要带结尾斜杠；modelscope 和 sensenova 都是 OpenAI 兼容协议，所以 protocol 都是 openai。",
+  "settings": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "auth": {
+      "enabled": false
+    },
+    "cache": {
+      "enabled": true,
+      "ttlSeconds": 300
+    }
+  },
+  "providers": {
+    "modelscope": {
+      "baseUrl": "https://api-inference.modelscope.cn/v1",
+      "protocol": "openai",
+      "apiKey": "",
+      "apiKeyEnv": "MODELSCOPE_API_KEY",
+      "models": [
+        "Qwen/Qwen3.8-Flash-Next",
+        "ZhipuAI/GLM-5.2",
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      ],
+      "capabilities": [
+        "text"
+      ],
+      "priority": 10,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      }
+    },
+    "sensenova": {
+      "baseUrl": "https://token.sensenova.cn/v1",
+      "protocol": "openai",
+      "apiKey": "",
+      "apiKeyEnv": "SENSENOVA_API_KEY",
+      "models": [
+        "deepseek-flash",
+        "glm-5.3",
+        "kimi-k3",
+        "deepseek-v4-flash",
+        "sensenova-6.8-flash-lite"
+      ],
+      "capabilities": [
+        "text"
+      ],
+      "priority": 20,
+      "pricing": {
+        "input": 0,
+        "output": 0
+      }
+    }
+  },
+  "aliases": {
+    "auto": {
+      "strategy": "priority",
+      "candidates": [
+        {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite"
+        },
+        {
+          "provider": "modelscope",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "provider": "sensenova",
+          "model": "deepseek-flash"
+        },
+        {
+          "provider": "sensenova",
+          "model": "glm-5.3"
+        },
+        {
+          "provider": "modelscope",
+          "model": "ZhipuAI/GLM-5.2"
+        }
+      ]
+    },
+    "fast": {
+      "provider": "sensenova",
+      "model": "sensenova-6.8-flash-lite"
+    },
+    "smart": {
+      "strategy": "priority",
+      "candidates": [
+        {
+          "provider": "modelscope",
+          "model": "deepseek-ai/DeepSeek-V4-Pro-0813"
+        },
+        {
+          "provider": "sensenova",
+          "model": "glm-5.3"
+        },
+        {
+          "provider": "sensenova",
+          "model": "sensenova-6.8-flash-lite"
+        }
+      ]
+    }
+  }
+}

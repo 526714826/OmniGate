@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "intro": {
+    "title": "注册取 Key 指引",
+    "summary": "OmniGate 不自带账号，也不共享别人的 Key。你只需要在各家官方平台注册（大部分免费），把平台发给你的 API Key 粘贴进来，网关就会把它们聚合成一个本地统一接口。",
+    "rules": [
+      "先挑 1-2 家免费额度大、注册最快的平台（推荐：商汤日日新 + 魔搭），够用再加。",
+      "只用官方免费额度；不要注册多账号绕额度，也不要转卖。",
+      "Key 只保存在本机 config/providers.json，不会上传到任何服务器。",
+      "标有「需梯子」的平台在境内直连会超时，未就绪时可以跳过。"
+    ]
+  },
+  "defaults": {
+    "timeEstimate": "2-3 分钟",
+    "steps": [
+      { "title": "注册并登录", "detail": "用手机号或邮箱注册，按平台要求完成实名（国内平台多数需要）。" },
+      { "title": "创建 API Key", "detail": "在控制台找到「API Key / 访问令牌 / API Keys」页面，新建一个 Key 并复制。" },
+      { "title": "粘贴并测试", "detail": "回到本页，把 Key 粘贴到对应平台卡片里，点「测试并保存」——通过后立即可用。" }
+    ],
+    "notes": []
+  },
+  "providers": {
+    "sensenova": {
+      "timeEstimate": "1-2 分钟（免注册流程最短）",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "打开商汤日日新控制台", "detail": "注册/登录后进入「API Key」页面（Token Plan 公测入口）。", "url": "https://platform.sensenova.cn/" },
+        { "title": "创建 API Key", "detail": "点「新建 API Key」，复制 sk- 开头的一整串。" },
+        { "title": "粘贴到本页并测试", "detail": "通过后网关会自动把它的 5 个免费模型加进 free/auto 池。" }
+      ],
+      "notes": [
+        "额度按滚动 5 小时窗口计算，用尽后网关会让它冷却到下一窗，期间自动走别家。",
+        "免注册/低门槛，建议作为第一优先接入。"
+      ]
+    },
+    "modelscope": {
+      "timeEstimate": "3-5 分钟（要实名）",
+      "keyPrefix": "ms-",
+      "steps": [
+        { "title": "注册魔搭账号", "detail": "手机号注册后，按提示绑定阿里云账号并完成实名认证——未实名的账号免费推理额度不生效。", "url": "https://modelscope.cn/my/myaccesstoken" },
+        { "title": "创建访问令牌", "detail": "在「访问令牌」页点「新建令牌」，复制 ms- 开头的令牌。" },
+        { "title": "粘贴并测试", "detail": "每日免费额度按北京时间 0 点重置。" }
+      ],
+      "notes": [
+        "每日额度用完后会返回限额错误，网关自动冷却到次日 0 点。",
+        "模型名较长（如 Qwen/Qwen3-8B），网关已内置别名，无需手填。"
+      ]
+    },
+    "openrouter": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-or-",
+      "steps": [
+        { "title": "注册 OpenRouter", "detail": "邮箱或 Google 登录，进入 Keys 页面。", "url": "https://openrouter.ai/keys" },
+        { "title": "Create Key", "detail": "创建后复制 sk-or- 开头的 Key；免费模型必须带 :free 后缀。" },
+        { "title": "粘贴并测试", "detail": "网关只会把 :free 模型放进免费池，避免产生扣费。" }
+      ],
+      "notes": ["免费池按每日 0 点 UTC 重置，RPM 限制较严，适合兜底不适合主力。"]
+    },
+    "opencode-zen": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "打开 OpenCode Zen", "detail": "注册后在 Zen 控制台创建 Key。", "url": "https://opencode.ai/zen" },
+        { "title": "复制 Key", "detail": "-free 系列模型走免费额度，其余模型会计费。" },
+        { "title": "粘贴并测试", "detail": "约 30 RPM / 500 RPD。" }
+      ],
+      "notes": ["只接 -free 模型；网关默认不把计费模型放进免费池。"]
+    },
+    "bigmodel": {
+      "timeEstimate": "3 分钟",
+      "keyPrefix": "",
+      "steps": [
+        { "title": "注册智谱开放平台", "detail": "手机号注册并完成实名。", "url": "https://open.bigmodel.cn/usercenter/apikeys" },
+        { "title": "复制 API Key", "detail": "在「API Keys」页复制形如 xxxx.yyyy 的 Key。" },
+        { "title": "粘贴并测试", "detail": "Flash 系列永久免费，适合做 fast 池主力。" }
+      ],
+      "notes": ["免费模型有并发限制，高峰可能 429，网关会短暂冷却后重试别家。"]
+    },
+    "siliconflow": {
+      "timeEstimate": "3 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "注册硅基流动", "detail": "手机号注册并实名。", "url": "https://cloud.siliconflow.cn/account/ak" },
+        { "title": "新建 API 密钥", "detail": "复制 sk- 开头的密钥。" },
+        { "title": "粘贴并测试", "detail": "10B 以下小模型输入输出 0 元。" }
+      ],
+      "notes": ["免费模型限流固定，适合日常轻量任务。"]
+    },
+    "agnes": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "注册 Agnes AI", "detail": "打开平台注册账号。", "url": "https://platform.agnes-ai.cn/" },
+        { "title": "创建 Key", "detail": "在控制台创建 API Key 并复制。" },
+        { "title": "粘贴并测试", "detail": "文本模型无限期免费（约 20 RPM）。" }
+      ],
+      "notes": ["额度口径可能随平台调整，以平台公告为准。"]
+    },
+    "hcnsec": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "注册幻城网安", "detail": "打开注册页创建账号。", "url": "https://api.hcnsec.cn/sign-up" },
+        { "title": "每日签到领额度", "detail": "额度是浮动的，签到后到账。" },
+        { "title": "创建令牌并粘贴", "detail": "在控制台生成 API 令牌，粘贴到本页测试。" }
+      ],
+      "notes": ["额度按天浮动，适合做补充池。"]
+    },
+    "spark": {
+      "timeEstimate": "5 分钟",
+      "keyPrefix": "",
+      "steps": [
+        { "title": "注册讯飞开放平台", "detail": "手机号注册后进入控制台。", "url": "https://console.xfyun.cn/services/cbm" },
+        { "title": "创建应用并开通 Spark Lite", "detail": "在「服务管理」里开通 Spark Lite（免费档）。" },
+        { "title": "复制 APIKey", "detail": "Spark 的 HTTP 兼容接口用 APIKey 作为 Bearer。" },
+        { "title": "粘贴并测试", "detail": "若报鉴权错误，检查是否开通了 Lite 服务。" }
+      ],
+      "notes": ["Spark 协议细节各家略有差异，本网关使用其 OpenAI 兼容端点。"]
+    },
+    "aliyun": {
+      "timeEstimate": "5 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "开通阿里云百炼", "detail": "登录阿里云，进入百炼控制台开通服务。", "url": "https://bailian.console.aliyun.com/" },
+        { "title": "创建 API-KEY", "detail": "在「API-KEY 管理」页创建并复制。" },
+        { "title": "粘贴并测试", "detail": "每个模型约 100 万 token 新人额度。" }
+      ],
+      "notes": ["试用额度一次性，用完会转付费——默认不进免费池，避免意外扣费。"]
+    },
+    "moark": {
+      "timeEstimate": "3 分钟",
+      "keyPrefix": "",
+      "steps": [
+        { "title": "注册模力方舟", "detail": "用 Gitee 账号登录即可。", "url": "https://ai.gitee.com/" },
+        { "title": "创建访问令牌", "detail": "设置 → 访问令牌 → 新建。" },
+        { "title": "粘贴并测试", "detail": "试用额度用完转付费，默认不进免费池。" }
+      ],
+      "notes": []
+    },
+    "nvidia-nim": {
+      "timeEstimate": "3 分钟",
+      "keyPrefix": "nvapi-",
+      "steps": [
+        { "title": "登录 build.nvidia.com", "detail": "邮箱注册后进入模型目录。", "url": "https://build.nvidia.com/" },
+        { "title": "Get API Key", "detail": "任意模型页右上角「Get API Key」，复制 nvapi- 开头的 Key。" },
+        { "title": "粘贴并测试", "detail": "开发者额度按月刷新。" }
+      ],
+      "notes": ["属于 trial 类，默认不进免费池。"]
+    },
+    "vsllm": {
+      "timeEstimate": "3 分钟（需梯子）",
+      "keyPrefix": "sk-",
+      "needsVpn": true,
+      "steps": [
+        { "title": "注册维云模型", "detail": "打开注册页创建账号（境内直连可能超时）。", "url": "https://vsllm.com/register" },
+        { "title": "创建令牌", "detail": "控制台 → 令牌 → 新建。" },
+        { "title": "粘贴并测试", "detail": "测试失败多半是网络问题，先确认能直连再重试。" }
+      ],
+      "notes": []
+    },
+    "ant-ling": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "打开蚂蚁百灵", "detail": "登录开放平台。", "url": "https://chat.ant-ling.com/open" },
+        { "title": "创建 Key", "detail": "复制 Key。" },
+        { "title": "粘贴并测试", "detail": "每日 50 万 token，按北京时间 0 点重置。" }
+      ],
+      "notes": ["每日额度较大，适合做 free/auto 主力之一。"]
+    },
+    "groq": {
+      "timeEstimate": "2 分钟（需梯子）",
+      "keyPrefix": "gsk_",
+      "needsVpn": true,
+      "steps": [
+        { "title": "注册 GroqCloud", "detail": "打开控制台注册（境内需梯子）。", "url": "https://console.groq.com/keys" },
+        { "title": "Create API Key", "detail": "复制 gsk_ 开头的 Key。" },
+        { "title": "粘贴并测试", "detail": "Free Plan 有 RPM/RPD 限流。" }
+      ],
+      "notes": ["速度极快，适合 fast 池。"]
+    },
+    "gemini": {
+      "timeEstimate": "2 分钟（需梯子）",
+      "keyPrefix": "AIza",
+      "needsVpn": true,
+      "steps": [
+        { "title": "打开 Google AI Studio", "detail": "用 Google 账号登录。", "url": "https://aistudio.google.com/apikey" },
+        { "title": "Create API key", "detail": "复制 AIza 开头的 Key。" },
+        { "title": "粘贴并测试", "detail": "网关会用 OpenAI 兼容入口访问 Gemini 免费层。" }
+      ],
+      "notes": ["境内直连不通，未就绪可以跳过。"]
+    },
+    "deepseek": {
+      "timeEstimate": "2 分钟",
+      "keyPrefix": "sk-",
+      "steps": [
+        { "title": "打开 DeepSeek 开放平台", "detail": "注册并充值（这是付费参照，不是免费额度）。", "url": "https://platform.deepseek.com/api_keys" },
+        { "title": "创建 API Key", "detail": "复制 sk- 开头的 Key。" },
+        { "title": "粘贴并测试", "detail": "按量计费，网关会计入成本账本。" }
+      ],
+      "notes": ["唯一推荐的付费平台；不进免费池，需要显式指定裸模型名才会走它。"]
+    }
+  },
+  "custom": {
+    "title": "其他任意 OpenAI 兼容平台",
+    "summary": "任何提供 OpenAI 兼容接口（/v1/chat/completions）的平台都能接：填 Base URL + Key + 模型名即可，网关会做协议翻译与路由。",
+    "fields": [
+      { "name": "id", "label": "平台标识", "hint": "小写字母/数字/短横线，例如 my-gateway" },
+      { "name": "baseUrl", "label": "Base URL", "hint": "通常以 /v1 结尾，例如 https://api.example.com/v1" },
+      { "name": "apiKey", "label": "API Key", "hint": "平台发给你的 Key" },
+      { "name": "models", "label": "模型名", "hint": "逗号分隔，例如 gpt-4o-mini, my-model-large" }
+    ]
+  }
+}

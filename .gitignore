@@ -1,0 +1,24 @@
+.tmp/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+config/settings.json
+config/providers.json
+logs/
+data/
+*.log
+*.bak*
+packaging/build/
+dist/
+
+# 本机运行期快照，不入库（含本机进程/端口/路径信息）
+procs.json
+listen.json
+
+# 由 scripts/install-autostart.ps1 在安装时生成（内含本机绝对路径）
+scripts/start-omnigate.vbs
+
+# 本地调研/诊断素材（含第三方项目 README 原文，不做逐字分发）
+_research/
+_diag/

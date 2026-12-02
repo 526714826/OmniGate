@@ -1,0 +1,518 @@
+{
+  "version": 1,
+  "updated": "2026-11-18",
+  "note": "只收录官方或公开说明的免费额度/免费模型。原则：一平台一账号、只用官方额度、不绕限流、不转卖；额度与模型随时可能变化，接入前以平台控制台为准。",
+  "providers": [
+    {
+      "id": "sensenova",
+      "name": "商汤日日新 SenseNova（Token Plan 公测）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://token.sensenova.cn/v1",
+      "signup": "https://platform.sensenova.cn/",
+      "env": "SENSENOVA_API_KEY",
+      "freeTier": "Token Plan 公测期 ¥0；5 小时 / 每周积分制，分通用池与商汤模型专属池；部分模型会报 rpm exhausted / entitlement exhausted",
+      "models": [
+        "sensenova-6.8-flash-lite",
+        "sensenova-u1.5-lite",
+        "sensenova-6.8-flash",
+        "deepseek-v4-flash",
+        "deepseek-flash",
+        "glm-5.2",
+        "glm-5.3",
+        "kimi-k3"
+      ],
+      "preferred": [
+        "sensenova-6.8-flash-lite",
+        "sensenova-u1.5-lite",
+        "deepseek-v4-flash"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "key-tested",
+      "verifiedAt": "2026-11-18",
+      "note": "手机号注册即可。实测 flash-lite 可对话；deepseek-v4-flash 报 rpm exhausted；glm/kimi 报 entitlement exhausted（需更高档 Token Plan）。",
+      "freeQuota": {
+        "period": "5h",
+        "amount": "Token Plan 积分池（滚动 5 小时）",
+        "reset": "滚动 5 小时窗口，用尽等下一窗"
+      }
+    },
+    {
+      "id": "modelscope",
+      "name": "魔搭 ModelScope API-Inference",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api-inference.modelscope.cn/v1",
+      "signup": "https://modelscope.cn/my/myaccesstoken",
+      "env": "MODELSCOPE_API_KEY",
+      "freeTier": "每日登录领免费推理额度（魔粒/积分制），仅「支持推理 API-Inference」的模型可调",
+      "models": [
+        "Qwen/Qwen3.8-Flash-Next",
+        "Qwen/Qwen3.5-27B",
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "ZhipuAI/GLM-5.2",
+        "moonshotai/Kimi-K3.1-Pro",
+        "stepfun-ai/Step-3.7-Flash"
+      ],
+      "preferred": [
+        "Qwen/Qwen3.8-Flash-Next",
+        "Qwen/Qwen3.5-27B",
+        "deepseek-ai/DeepSeek-V4-Flash-0731"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "public-models",
+      "verifiedAt": "2026-11-18",
+      "note": "国内直连；模型名带斜杠，务必先在模型库筛「推理 API-Inference」。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "每日免费推理额度（魔粒/积分）",
+        "reset": "每日 0 点（北京时间）"
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter（:free 模型池）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "signup": "https://openrouter.ai/keys",
+      "env": "OPENROUTER_API_KEY",
+      "freeTier": "17 个 :free 模型 + openrouter/free 路由；免费模型有 RPM/RPD 限制",
+      "models": [
+        "baidu/ernie-5.5-flash-preview:free",
+        "inclusionai/ling-3.2-flash:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "google/gemma-4-31b-it:free",
+        "cohere/north-mini-code:free",
+        "openrouter/free"
+      ],
+      "preferred": [
+        "baidu/ernie-5.5-flash-preview:free",
+        "inclusionai/ling-3.2-flash:free",
+        "openrouter/free"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "public-models",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测可直连并公开列出 17 个免费模型；部分 :free 模型会轮换下线。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "免费模型池（RPM/RPD 限制）",
+        "reset": "每日 0 点 UTC"
+      }
+    },
+    {
+      "id": "opencode-zen",
+      "name": "OpenCode Zen（-free 系列）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://opencode.ai/zen/v1",
+      "signup": "https://opencode.ai/zen",
+      "env": "OPENCODE_ZEN_API_KEY",
+      "freeTier": "后缀 -free 的模型与大热 big-pickle 免费；平台整体约 30 RPM / 500 RPD",
+      "models": [
+        "big-pickle",
+        "mimo-v2.6-flash-free",
+        "deepseek-v4.1-flash-free",
+        "glm-5.3-flash-free",
+        "longcat-2.5-free",
+        "nemotron-3.5-lightning-free",
+        "inkling-2-small-free",
+        "hy4-flash-free"
+      ],
+      "preferred": [
+        "big-pickle",
+        "deepseek-v4.1-flash-free",
+        "glm-5.3-flash-free"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "public-models",
+      "verifiedAt": "2026-11-18",
+      "note": "公开模型表实测可读（86 个模型，其中 10 个带 -free）。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "约 30 RPM / 500 RPD",
+        "reset": "每日 0 点 UTC"
+      }
+    },
+    {
+      "id": "bigmodel",
+      "name": "智谱 BigModel（Flash 永久免费）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "signup": "https://open.bigmodel.cn/usercenter/apikeys",
+      "env": "ZHIPU_API_KEY",
+      "freeTier": "GLM-4-Flash / GLM-Z1-Flash / GLM-4.7-Flash / GLM-4.6V-Flash（识图）永久免费，限并发；新用户另送额度",
+      "models": [
+        "glm-4.7-flash",
+        "glm-4-flash-250414",
+        "glm-z1-flash",
+        "glm-4.6v-flash",
+        "glm-4.1v-thinking-flash",
+        "cogview-3-flash"
+      ],
+      "preferred": [
+        "glm-4.7-flash",
+        "glm-4-flash-250414"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测 /models 可达（401=需要 Key），国内直连。",
+      "freeQuota": {
+        "period": "long",
+        "amount": "Flash 系列永久免费（限并发）",
+        "reset": "长期有效"
+      }
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动 SiliconFlow",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api.siliconflow.cn/v1",
+      "signup": "https://cloud.siliconflow.cn/account/ak",
+      "env": "SILICONFLOW_API_KEY",
+      "freeTier": "一批 10B 以下对话模型输入输出均为 0 元（如 THUDM/GLM-Z1-9B-0414）；免费模型限流固定",
+      "models": [
+        "THUDM/GLM-Z1-9B-0414",
+        "Qwen/Qwen3-8B",
+        "FunAudioLLM/SenseVoiceSmall"
+      ],
+      "preferred": [
+        "THUDM/GLM-Z1-9B-0414",
+        "Qwen/Qwen3-8B"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测 /models 可达（401 Token is invalid）。模型价格以控制台为准。",
+      "freeQuota": {
+        "period": "long",
+        "amount": "10B 以下模型输入输出 0 元",
+        "reset": "长期有效（限流固定）"
+      }
+    },
+    {
+      "id": "agnes",
+      "name": "Agnes AI（文本/图像/视频全免费）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api.agnes-ai.cn/v1",
+      "signup": "https://platform.agnes-ai.cn/",
+      "env": "AGNES_API_KEY",
+      "freeTier": "2026-06 起无限期免费，约 20 RPM；邮箱注册无需手机号/绑卡",
+      "models": [
+        "agnes-2.5-flash",
+        "agnes-3.0-flash",
+        "agnes-image-2.5-flash",
+        "agnes-video-v2.0"
+      ],
+      "preferred": [
+        "agnes-3.0-flash",
+        "agnes-2.5-flash"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测国内站可达（401 未提供令牌）。",
+      "freeQuota": {
+        "period": "long",
+        "amount": "无限期免费（约 20 RPM）",
+        "reset": "长期有效"
+      }
+    },
+    {
+      "id": "hcnsec",
+      "name": "幻城网安（每日额度 + 免费模型）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api.hcnsec.cn/v1",
+      "signup": "https://api.hcnsec.cn/sign-up",
+      "env": "HCNSEC_API_KEY",
+      "freeTier": "每日签到领额度（浮动较大）；Qwen3.8-Flash-Next、MiMo-V2.6-Flash、space-bunny-free 标为免费",
+      "models": [
+        "Qwen3.8-Flash-Next",
+        "MiMo-V2.6-Flash",
+        "space-bunny-free"
+      ],
+      "preferred": [
+        "Qwen3.8-Flash-Next",
+        "space-bunny-free"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "第三方聚合站，政策随时可能变化；不要提交敏感数据。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "每日签到额度（浮动）",
+        "reset": "每日签到后到账"
+      }
+    },
+    {
+      "id": "spark",
+      "name": "讯飞星火 Spark（Lite 免费）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://spark-api-open.xf-yun.com/v1",
+      "signup": "https://console.xfyun.cn/services/cbm",
+      "env": "SPARK_API_KEY",
+      "freeTier": "HTTP 文档列 Spark Lite 免费；QPS 与每日上限未统一公开",
+      "models": [
+        "lite",
+        "generalv3.5",
+        "4.0Ultra"
+      ],
+      "preferred": [
+        "lite"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "Lite 上下文 8k，工具调用能力弱，适合轻量任务。",
+      "freeQuota": {
+        "period": "long",
+        "amount": "Spark Lite 免费",
+        "reset": "长期有效"
+      }
+    },
+    {
+      "id": "aliyun",
+      "name": "阿里云百炼 Model Studio（新人试用）",
+      "category": "trial",
+      "protocol": "openai",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "signup": "https://bailian.console.aliyun.com/",
+      "env": "DASHSCOPE_API_KEY",
+      "freeTier": "新人活动的模型通常各 100 万 Token，不同模型额度独立；需阿里云账号",
+      "models": [
+        "qwen3.8-max",
+        "qwen3.8-flash",
+        "qwen3.5-plus",
+        "deepseek-v4"
+      ],
+      "preferred": [
+        "qwen3.8-flash"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "额度按模型独立计算，适合作为主力之一。",
+      "freeQuota": {
+        "period": "trial",
+        "amount": "新用户每模型约 100 万 token（用完转付费）",
+        "reset": "一次性"
+      },
+      "billingRisk": true
+    },
+    {
+      "id": "moark",
+      "name": "Gitee AI / 模力方舟",
+      "category": "trial",
+      "protocol": "openai",
+      "baseUrl": "https://api.moark.com/v1",
+      "signup": "https://ai.gitee.com/",
+      "env": "MOARK_API_KEY",
+      "freeTier": "免费体验令牌每用户每天 100 次；正式调用标为免费的 API 需先购任意金额资源包",
+      "models": [
+        "hy4-flash",
+        "Qwen4-Max"
+      ],
+      "preferred": [
+        "hy4-flash"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "public-models",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测公开模型表可达（hy4-flash、Qwen4-Max 等）。",
+      "freeQuota": {
+        "period": "trial",
+        "amount": "试用额度（用完转付费）",
+        "reset": "一次性"
+      },
+      "billingRisk": true
+    },
+    {
+      "id": "nvidia-nim",
+      "name": "NVIDIA NIM（build.nvidia.com）",
+      "category": "trial",
+      "protocol": "openai",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "signup": "https://build.nvidia.com/",
+      "env": "NVIDIA_API_KEY",
+      "freeTier": "开发者试用额度；限流较严",
+      "models": [
+        "meta/muse-glimmer-30b",
+        "mistralai/mistral-large-4-1t-a52b",
+        "minimaxai/minimax-m3.1-flash"
+      ],
+      "preferred": [
+        "meta/muse-glimmer-30b"
+      ],
+      "needsVpn": false,
+      "needsCard": false,
+      "reachability": "public-models",
+      "verifiedAt": "2026-11-18",
+      "note": "本机实测公开模型表可达（32 个模型）。",
+      "freeQuota": {
+        "period": "month",
+        "amount": "开发者免费额度",
+        "reset": "按月刷新"
+      },
+      "billingRisk": true
+    },
+    {
+      "id": "vsllm",
+      "name": "维云模型（签到领额度）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://vsllm.cc/v1",
+      "signup": "https://vsllm.com/register",
+      "env": "VSLLM_API_KEY",
+      "freeTier": "每日签到领一天额度 + 钱包抽卡；名额有限",
+      "models": [
+        "gpt-5.4-mini",
+        "claude-sonnet-5",
+        "deepseek-v4-pro"
+      ],
+      "preferred": [
+        "deepseek-v4-pro"
+      ],
+      "needsVpn": true,
+      "needsCard": false,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "第三方聚合站；打开可能需代理。",
+      "freeQuota": {
+        "period": "long",
+        "amount": "免费公益池（限额）",
+        "reset": "长期有效"
+      }
+    },
+    {
+      "id": "ant-ling",
+      "name": "蚂蚁百灵（每日 50 万 Token）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api.ant-ling.com/v1",
+      "signup": "https://chat.ant-ling.com/open",
+      "env": "ANTLING_API_KEY",
+      "freeTier": "每天 50 万 Token 免费额度，次日 2 点刷新；需绑定支付宝（不扣款）才能建 Key",
+      "models": [
+        "Ring-2.6-1T",
+        "Ling-2.6-1T",
+        "Ling-3.0-flash-VL"
+      ],
+      "preferred": [
+        "Ling-3.0-flash-VL"
+      ],
+      "needsVpn": false,
+      "needsCard": true,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "额度适合定时任务，不适合长项目。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "每日 50 万 token",
+        "reset": "每日 0 点（北京时间）"
+      }
+    },
+    {
+      "id": "groq",
+      "name": "GroqCloud（Free Plan）",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "signup": "https://console.groq.com/keys",
+      "env": "GROQ_API_KEY",
+      "freeTier": "Free Plan：如 gpt-oss-20b/120b 约 30 RPM、1000 RPD、8000 TPM",
+      "models": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "llama-3.3-70b-versatile"
+      ],
+      "preferred": [
+        "openai/gpt-oss-20b"
+      ],
+      "needsVpn": true,
+      "needsCard": false,
+      "reachability": "blocked",
+      "verifiedAt": "2026-11-18",
+      "note": "本机直连 403（需代理/Key）。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "Free Plan 限流",
+        "reset": "每日"
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Google AI Studio / Gemini API",
+      "category": "free",
+      "protocol": "openai",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "signup": "https://aistudio.google.com/apikey",
+      "env": "GEMINI_API_KEY",
+      "freeTier": "新账号 Free Tier，仅覆盖部分模型；限额在 AI Studio 查看",
+      "models": [
+        "gemini-3.8-flash",
+        "gemini-3.7-flash",
+        "gemini-3.5-flash-lite"
+      ],
+      "preferred": [
+        "gemini-3.8-flash"
+      ],
+      "needsVpn": true,
+      "needsCard": false,
+      "reachability": "blocked",
+      "verifiedAt": "2026-11-18",
+      "note": "本机 fetch failed（网络不可达），需代理。",
+      "freeQuota": {
+        "period": "day",
+        "amount": "AI Studio 免费层",
+        "reset": "每日"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek 官方（付费参照）",
+      "category": "paid",
+      "protocol": "openai",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "signup": "https://platform.deepseek.com/api_keys",
+      "env": "DEEPSEEK_API_KEY",
+      "freeTier": "无免费额度（作为质量基线对照）",
+      "models": [
+        "deepseek-chat",
+        "deepseek-reasoner"
+      ],
+      "preferred": [
+        "deepseek-chat"
+      ],
+      "needsVpn": false,
+      "needsCard": true,
+      "reachability": "auth-required",
+      "verifiedAt": "2026-11-18",
+      "note": "付费项，仅作对照组，不计入免费池。",
+      "freeQuota": {
+        "period": "paid",
+        "amount": "按量付费",
+        "reset": "不适用"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "providers": {
+    "deepseek": {
+      "baseUrl": "https://api.deepseek.com/v1",
+      "protocol": "openai",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "models": ["deepseek-chat", "deepseek-reasoner"],
+      "capabilities": ["text", "tools"],
+      "priority": 10,
+      "pricing": { "input": 0.27, "output": 1.1 }
+    },
+    "zhipu": {
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "protocol": "openai",
+      "apiKeyEnv": "ZHIPU_API_KEY",
+      "models": ["glm-4-plus", "glm-4-long"],
+      "capabilities": ["text", "tools"],
+      "priority": 20,
+      "pricing": { "input": 0.7, "output": 0.7 }
+    },
+    "anthropic": {
+      "baseUrl": "https://api.anthropic.com/v1",
+      "protocol": "anthropic",
+      "apiKeyEnv": "ANTHROPIC_API_KEY",
+      "models": ["claude-sonnet-4-5", "claude-haiku-4-5"],
+      "capabilities": ["text", "tools", "vision", "long"],
+      "priority": 15,
+      "pricing": { "input": 3, "output": 15 }
+    },
+    "gemini": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "protocol": "gemini",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "models": ["gemini-2.5-flash", "gemini-2.5-pro"],
+      "capabilities": ["text", "tools", "vision", "long"],
+      "priority": 30,
+      "pricing": { "input": 0.3, "output": 2.5 }
+    }
+  },
+  "aliases": {
+    "auto": { "candidates": [
+      { "provider": "deepseek", "model": "deepseek-chat" },
+      { "provider": "zhipu", "model": "glm-4-plus" }
+    ], "strategy": "priority" },
+    "cheap": { "provider": "deepseek", "model": "deepseek-chat" },
+    "smart": { "candidates": [
+      { "provider": "anthropic", "model": "claude-sonnet-4-5" },
+      { "provider": "gemini", "model": "gemini-2.5-pro" }
+    ], "strategy": "priority" },
+    "claude-*": { "provider": "anthropic", "model": "{model}" },
+    "gemini-*": { "provider": "gemini", "model": "{model}" }
+  }
+}

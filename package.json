@@ -1,0 +1,33 @@
+{
+  "name": "omnigate",
+  "version": "0.9.2",
+  "type": "module",
+  "author": "看月亮的三十三",
+  "license": "MIT",
+  "description": "Product-grade LLM gateway: 10-page zero-build console, 17-platform signup guide, free-quota pools, protocol translation (OpenAI/Anthropic/Gemini/Responses/Ollama/MCP), capability routing, virtual keys, backups, compression, SQLite ledger, Prometheus",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "setup": "node scripts/setup.mjs",
+    "share": "node scripts/share.mjs",
+    "launch": "node scripts/launch.mjs",
+    "key": "node scripts/issue-key.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "catalog": "node scripts/setup.mjs --list",
+    "free": "node scripts/free.mjs",
+    "test": "node test/suite.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "ui": "node scripts/ui-render.mjs",
+    "ui:edit": "node scripts/ui-edit.mjs",
+    "ui:discover": "node scripts/ui-discover.mjs",
+    "sync:test": "node test/clientsync.test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "docs:api": "node scripts/gen-api-docs.mjs",
+    "verify": "node test/suite.mjs && node scripts/smoke.mjs && node scripts/ui-render.mjs && node scripts/ui-edit.mjs && node scripts/ui-discover.mjs && node test/clientsync.test.mjs && node scripts/ui-sync.mjs",
+    "build:installer": "node packaging/build-installer.mjs",
+    "watchdog": "node scripts/watchdog.mjs",
+    "start:watchdog": "node scripts/start-watchdog.cjs"
+  }
+}
