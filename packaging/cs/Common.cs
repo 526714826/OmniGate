@@ -9,9 +9,16 @@ namespace OmniGate
 {
     internal static class Common
     {
-        public const string Product = "OmniGate";
-        public const string Version = "0.3.2";
-        public const string Publisher = "OmniGate";
+        // 产品显示名（2026-12 由 Gate33 改为 Gate33）。
+        // 改这一处 = 安装目录、数据目录、exe 名、快捷方式名、注册表项一起走。
+        // 注意：namespace 仍是 Gate33（内部符号，用户不可见），无需跟改。
+        public const string Product = "Gate33";
+        public const string Version = "0.9.3";
+        public const string Publisher = "看月亮的三十三";
+
+        // 旧品牌名：仅用于一次性数据迁移探测，不要用于新路径。
+        public const string LegacyProduct = "OmniGate";
+
         public const int DefaultPort = 8787;
 
         private static string installDirOverride;
@@ -38,20 +45,107 @@ namespace OmniGate
         private static string dataDirResolved;
 
         /// <summary>
-        /// 用户数据目录：默认 %LOCALAPPDATA%\OmniGate；不可写时回退到 &lt;安装目录&gt;\data，
+        /// 用户数据目录：默认 %LOCALAPPDATA%\Gate33；不可写时回退到 &lt;安装目录&gt;\data，
         /// 这样受限账户、便携版或只读环境的安装也能正常起服务。
+        /// 首次从 Gate33 升级时自动搬迁旧数据（只复制，不改旧目录内容）。
         /// </summary>
         public static string DataDir
         {
             get
             {
                 if (dataDirResolved != null) return dataDirResolved;
-                string preferred = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), Product);
+                string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                string preferred = Path.Combine(localAppData, Product);
                 string fallback = Path.Combine(InstallDir, "data");
+
+                TryMigrateLegacyData(localAppData, preferred);
+
                 if (CanWrite(preferred)) dataDirResolved = preferred;
                 else if (CanWrite(fallback)) dataDirResolved = fallback;
                 else dataDirResolved = preferred;
                 return dataDirResolved;
+            }
+        }
+
+        /// <summary>
+        /// 一次性数据迁移：%LOCALAPPDATA%\Gate33 -> %LOCALAPPDATA%\Gate33。
+        ///
+        /// 安全约束（任一不满足即跳过，宁可让用户手动处理）：
+        ///   1. 旧目录存在且确实有文件
+        ///   2. 新目录不存在，或存在但为空（没有用户数据）
+        ///   3. 只复制不删除；失败不写标记，下次启动会重试
+        ///
+        /// 幂等：成功后在旧目录写 .migrated-to-gate33 标记。
+        /// </summary>
+        public static void TryMigrateLegacyData(string localAppData, string newDir)
+        {
+            try
+            {
+                string oldDir = Path.Combine(localAppData, LegacyProduct);
+                if (!Directory.Exists(oldDir)) return;
+
+                string marker = Path.Combine(oldDir, ".migrated-to-gate33");
+                if (File.Exists(marker)) return;
+
+                string[] oldEntries = Directory.GetFileSystemEntries(oldDir);
+                if (oldEntries.Length == 0) return;
+
+                if (Directory.Exists(newDir))
+                {
+                    int real = 0;
+                    foreach (var e in Directory.GetFileSystemEntries(newDir))
+                    {
+                        if (Path.GetFileName(e) == ".migrated-to-gate33") continue;
+                        real++;
+                    }
+                    if (real > 0) return;   // 新目录已有数据，绝不覆盖
+                }
+
+                Directory.CreateDirectory(newDir);
+
+                int copied = 0;
+                foreach (var src in Directory.GetFiles(oldDir))
+                {
+                    string name = Path.GetFileName(src);
+                    if (name == ".migrated-to-gate33") continue;
+                    try { File.Copy(src, Path.Combine(newDir, name), false); copied++; }
+                    catch { }
+                }
+                foreach (var sub in Directory.GetDirectories(oldDir))
+                {
+                    try { CopyDir(sub, Path.Combine(newDir, Path.GetFileName(sub))); copied++; }
+                    catch { }
+                }
+
+                if (copied > 0)
+                {
+                    try
+                    {
+                        File.WriteAllText(marker,
+                            "migrated to " + newDir + " at " + DateTime.Now.ToString("o") +
+                            Environment.NewLine + "entries=" + copied);
+                    }
+                    catch { }
+                    try { TraceLog.Write("migrated legacy data: " + copied + " entries -> " + newDir); }
+                    catch { }
+                }
+            }
+            catch
+            {
+                // 迁移是增强能力，任何异常都不能阻止服务启动
+            }
+        }
+
+        private static void CopyDir(string src, string dst)
+        {
+            Directory.CreateDirectory(dst);
+            foreach (var f in Directory.GetFiles(src))
+            {
+                File.Copy(f, Path.Combine(dst, Path.GetFileName(f)), false);
+            }
+            foreach (var d in Directory.GetDirectories(src))
+            {
+                CopyDir(d, Path.Combine(dst, Path.GetFileName(d)));
             }
         }
 

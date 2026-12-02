@@ -120,9 +120,9 @@ console.log('==> 4/6 编译启动器与卸载器');
 const cs = path.join(ROOT, 'packaging', 'cs');
 const wf = ['/nologo', '/target:winexe', '/win32icon:' + iconPath, '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll'];
 const commonSrcs = [path.join(cs, 'Common.cs'), path.join(cs, 'TraceLog.cs')];
-run(CSC, [...wf, '/out:' + path.join(STAGE, 'OmniGate.exe'), ...commonSrcs, path.join(cs, 'Launcher.cs')]);
+run(CSC, [...wf, '/out:' + path.join(STAGE, 'Gate33.exe'), ...commonSrcs, path.join(cs, 'Launcher.cs')]);
 run(CSC, [...wf, '/out:' + path.join(STAGE, 'uninstall.exe'), ...commonSrcs, path.join(cs, 'Uninstaller.cs')]);
-setMediumIntegrity(path.join(STAGE, 'OmniGate.exe'));
+setMediumIntegrity(path.join(STAGE, 'Gate33.exe'));
 setMediumIntegrity(path.join(STAGE, 'uninstall.exe'));
 
 console.log('==> 5/6 打包内嵌负载（zip）');
@@ -132,7 +132,7 @@ run('powershell.exe', ['-NoProfile', '-Command',
 console.log('    payload.zip ' + sizeOf(payload));
 
 console.log('==> 6/6 编译安装包');
-const setup = path.join(DIST, 'OmniGate-Setup-' + VERSION + '.exe');
+const setup = path.join(DIST, 'Gate33-Setup-' + VERSION + '.exe');
 run(CSC, ['/nologo', '/target:winexe', '/win32icon:' + iconPath,
   '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
   '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll',
@@ -141,11 +141,11 @@ run(CSC, ['/nologo', '/target:winexe', '/win32icon:' + iconPath,
 setMediumIntegrity(setup);
 
 // 便携版（解压即用，不写注册表）
-const portable = path.join(DIST, 'OmniGate-' + VERSION + '-portable.zip');
+const portable = path.join(DIST, 'Gate33-' + VERSION + '-portable.zip');
 const cmd = [
   '@echo off',
   'cd /d "%~dp0"',
-  'start "" "%~dp0OmniGate.exe"',
+  'start "" "%~dp0Gate33.exe"',
 ].join('\r\n');
 fs.writeFileSync(path.join(STAGE, 'start.cmd'), cmd, 'ascii');
 run('powershell.exe', ['-NoProfile', '-Command',

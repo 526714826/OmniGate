@@ -30,7 +30,7 @@ namespace OmniGate
             if (!silent)
             {
                 Form form = new Form();
-                form.Text = "卸载 OmniGate";
+                form.Text = "卸载 Gate33";
                 form.FormBorderStyle = FormBorderStyle.FixedDialog;
                 form.StartPosition = FormStartPosition.CenterScreen;
                 form.MaximizeBox = false;
@@ -39,7 +39,7 @@ namespace OmniGate
                 form.BackColor = Color.White;
 
                 Label title = new Label();
-                title.Text = "卸载 OmniGate";
+                title.Text = "卸载 Gate33";
                 title.Font = new Font("Microsoft YaHei UI", 14F, FontStyle.Bold);
                 title.ForeColor = Color.FromArgb(76, 29, 149);
                 title.SetBounds(20, 18, 400, 30);
@@ -113,7 +113,7 @@ namespace OmniGate
 
             if (!silent)
             {
-                MessageBox.Show("OmniGate 已卸载。" + Environment.NewLine +
+                MessageBox.Show("Gate33 已卸载。" + Environment.NewLine +
                     (keepData ? "配置与调用记录已保留在：" + Common.DataDir : "配置与调用记录已删除。"),
                     "卸载完成", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

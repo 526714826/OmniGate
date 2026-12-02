@@ -32,7 +32,7 @@ namespace OmniGate
                         MessageBox.Show(
                             "网关未能在 45 秒内启动。" + Environment.NewLine + Environment.NewLine +
                             "请检查日志：" + Environment.NewLine + Common.LogFile,
-                            "OmniGate 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            "Gate33 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return 1;
                     }
                 }
@@ -43,7 +43,7 @@ namespace OmniGate
             {
                 try
                 {
-                    MessageBox.Show(ex.Message, "OmniGate 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "Gate33 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 catch
                 {

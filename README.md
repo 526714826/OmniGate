@@ -1,4 +1,4 @@
-# OmniGate
+# Gate33
 
 > **作者 / 著作权人：看月亮的三十三**（Kan Yueliang de Sanshisan）
 > Copyright (c) 2026 看月亮的三十三. 本项目由作者独立创作，作者保留全部著作权。
@@ -11,7 +11,7 @@
 
 ## v0.9.2 更新（2026-11-25）
 
-把 **dsh-our-free-model** 插件的两条免登录车道接进 OmniGate：**OpenCode Zen** 与 **Kilo Gateway**。新增的不是“模型名字清单”，而是能真正跑通请求的协议指纹与可用性判定。
+把 **dsh-our-free-model** 插件的两条免登录车道接进 Gate33：**OpenCode Zen** 与 **Kilo Gateway**。新增的不是“模型名字清单”，而是能真正跑通请求的协议指纹与可用性判定。
 
 | 能力 | 这一版做了什么 | 怎么验证 |
 | --- | --- | --- |
@@ -179,7 +179,7 @@
 
 修复「商汤 / 魔塔等平台接入后无法修改」：提供商表格每行新增 **编辑** 按钮，点开自动回填协议、Base URL 与模型；API Key 留空表示**保留原 Key**，粘贴新 Key 则替换。快速接入页已接入的平台卡片新增「改地址 / 模型」直达同一表单。后端同 ID 更新时把空 Key 视为保留，不再误报 `NO_API_KEY`；更新仍会真实探测（可取消勾选）并写回配置。控制台「一键体检」也新增了**上游实际可用性**检查：最近至少 3 次调用里失败率 ≥50% 时直接标红，不再只看配置齐全就报「可用」。
 
-> **为什么原版客户端能用、OmniGate 可能不能？** 现场对比确认：两套配置里的商汤/魔搭 Key 完全相同（SHA-256 一致），但原版此刻出字走的是它自己的云端官方通道（响应 `model: 官方 · glm-5.3-flash`，日志里 `channel-proxy` 返回 200），并不是这两把 Key 的直连额度。同一时刻直连商汤返回 429（`rps exhausted` / `token plan entitlement exhausted`），直连魔搭返回 403（`魔粒限制使用至 2026-11-24 20:25`）。OmniGate 只使用你配置的上游 Key，不复用原版私有中转；上游限额恢复或换成别的平台 Key 后即可用。控制台的「调用记录」会显示真实上游原因与冷却时间，不会把限流伪装成可用。
+> **为什么原版客户端能用、Gate33 可能不能？** 现场对比确认：两套配置里的商汤/魔搭 Key 完全相同（SHA-256 一致），但原版此刻出字走的是它自己的云端官方通道（响应 `model: 官方 · glm-5.3-flash`，日志里 `channel-proxy` 返回 200），并不是这两把 Key 的直连额度。同一时刻直连商汤返回 429（`rps exhausted` / `token plan entitlement exhausted`），直连魔搭返回 403（`魔粒限制使用至 2026-11-24 20:25`）。Gate33 只使用你配置的上游 Key，不复用原版私有中转；上游限额恢复或换成别的平台 Key 后即可用。控制台的「调用记录」会显示真实上游原因与冷却时间，不会把限流伪装成可用。
 
 ## v0.3.1 修复（2026-11-22）
 
@@ -190,8 +190,8 @@
 
 | 想做的事 | 用哪个 | 怎么做 |
 |---|---|---|
-| 像普通软件一样装上 | `dist/OmniGate-Setup-0.3.2.exe`（32.8 MB） | 双击 → 下一步 → 装完自动打开控制台。免管理员，内置 Node 运行时 |
-| 不装、放 U 盘里跑 | `dist/OmniGate-0.3.2-portable.zip`（32.8 MB） | 解压即用，数据留在解压目录 `data\` |
+| 像普通软件一样装上 | `dist/Gate33-Setup-0.3.2.exe`（32.8 MB） | 双击 → 下一步 → 装完自动打开控制台。免管理员，内置 Node 运行时 |
+| 不装、放 U 盘里跑 | `dist/Gate33-0.3.2-portable.zip`（32.8 MB） | 解压即用，数据留在解压目录 `data\` |
 | 从源码跑（改代码用） | 本仓库 | `node src/server.mjs`，见第 3 节 |
 | 重新打安装包 | `packaging/build-installer.mjs` | `npm run build:installer`，产物在 `dist/` |
 | 校验下载 | `dist/SHA256SUMS.txt` | `sha256sum -c SHA256SUMS.txt`；哈希以该文件为准（构建时生成） |
@@ -209,7 +209,7 @@
 
 ## 1. 它解决什么
 
-| 痛点 | OmniGate 的做法 |
+| 痛点 | Gate33 的做法 |
 |---|---|
 | 各家协议不同（OpenAI / Anthropic / Gemini） | 三进三出**全向协议翻译**，含 SSE 流式与工具调用 |
 | 供应商挂了一家就全线崩 | 候选链 + 能力过滤 + 熔断器 + 自动回退 |
@@ -540,7 +540,7 @@ config/              catalog.json（17 家免费平台目录）/ guide.json（17
 
 ## 9. 与同类方案的差异
 
-| | OmniGate | One-API / new-api | LiteLLM |
+| | Gate33 | One-API / new-api | LiteLLM |
 |---|---|---|---|
 | 运行时依赖 | **0**（Node 内置即可跑） | Go + 数据库 + 前端 | Python + 依赖栈 |
 | 协议翻译 | **三向全向**（OpenAI ↔ Anthropic ↔ Gemini，含流式） | 以 OpenAI 为中心 | 多向（较重） |

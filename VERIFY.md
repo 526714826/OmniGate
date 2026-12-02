@@ -1,4 +1,4 @@
-# VERIFY — OmniGate 自验报告
+# VERIFY — Gate33 自验报告
 
 生成时间：2026-11-19（v0.2 基线）/ 2026-11-22（v0.3.0 / v0.3.1 / v0.3.2）/ 2026-11-23（v0.4 / v0.5 / v0.6 / v0.7）/ 2026-11-24（v0.8 / v0.8.1 / v0.8.2 / v0.9.0）/ 2026-11-25（v0.9.1 / v0.9.2）
 环境：Windows，Node v25.2.1，零第三方依赖
@@ -167,7 +167,7 @@
 | 体检口径 | 新增「上游实际可用性」检查：最近 ≥3 次调用且失败率 ≥50% 时 `ok:false`，并显示失败次数/冷却模型数；不再出现「配置齐全所以可用」的误报 | suite | 14 次 7 失败 → `upstream=fail`，摘要含「需要修复」 |
 | Windows 安装包 v0.3.2 | 构建 exit 0；Setup/启动器/卸载器均 Medium 完整性；静默安装 `--dir=%TEMP%\og-v032-final` exit 0，安装目录 `app/config/providers.template.json` 已含修正后的 `token.sensenova.cn/v1`，`app/src/onboarding.mjs` 已含「上游实际可用性」检查 | `npm run build:installer` | Setup sha256 `223b375a…` / Portable `a19e411e…`，见 `dist/SHA256SUMS.txt` |
 
-### 0a. 上游可用性现场对比（2026-11-22 17:10，为什么“原版能用、OmniGate 不能用”）
+### 0a. 上游可用性现场对比（2026-11-22 17:10，为什么“原版能用、Gate33 不能用”）
 
 | 检查项 | 实测 |
 |---|---|
@@ -176,9 +176,9 @@
 | 原版日志同一时刻 | 17:12:48 魔搭 403；17:12:51 SenseNova 429；17:13:11 与 17:13:35 `POST http://103.217.197.153:8443/api/v1/channel-proxy/...` **200** |
 | 直连 SenseNova（全部模型） | `deepseek-flash` 429 `rps exhausted`；`glm-5.3` / `kimi-k3` 429 `token plan entitlement exhausted`；`deepseek-v4-flash` 429 `rpm exhausted` |
 | 直连魔搭（全部模型） | 4 个模型均 403：`魔粒限制使用至 2026-11-24 20:25` |
-| 结论 | 原版“能用”依赖其**云端官方通道** `103.217.197.153:8443`，不是这两把 Key 的直连额度；OmniGate 没有也不应复用该私有中转。直连 Key 当前被上游限额，因此两套软件的下游表现不同 |
+| 结论 | 原版“能用”依赖其**云端官方通道** `103.217.197.153:8443`，不是这两把 Key 的直连额度；Gate33 没有也不应复用该私有中转。直连 Key 当前被上游限额，因此两套软件的下游表现不同 |
 
-**已据此修正的配置问题**：安装版 `providers.json` 的 `sensenova` 无 Key、base URL 为 `api.sensenova.cn/compatible-mode/v2` 且模型为 `SenseNova-V6-*`，与用户原版实际使用的 `token.sensenova.cn/v1` + `deepseek-flash/glm-5.3/kimi-k3` 不一致；魔搭模型列表也含两个已不存在的模型（上游报 `has no provider supported`）。已按原版配置合并（写前备份 `providers.json.bak-*`），OmniGate 现在返回的上游原因已与真实情况一致。
+**已据此修正的配置问题**：安装版 `providers.json` 的 `sensenova` 无 Key、base URL 为 `api.sensenova.cn/compatible-mode/v2` 且模型为 `SenseNova-V6-*`，与用户原版实际使用的 `token.sensenova.cn/v1` + `deepseek-flash/glm-5.3/kimi-k3` 不一致；魔搭模型列表也含两个已不存在的模型（上游报 `has no provider supported`）。已按原版配置合并（写前备份 `providers.json.bak-*`），Gate33 现在返回的上游原因已与真实情况一致。
 
 **v0.3.2 修复内容**：提供商表格每行新增「编辑」（自动回填协议/Base URL/模型，Key 留空=保留原 Key、填新值=替换，支持取消）；「快速接入」已接入卡片增加「改地址 / 模型」直达；后端同 ID POST 把空/缺省 `apiKey` 视为保留原值，仅新建时拒绝空 Key。
 
@@ -196,7 +196,7 @@
 | 托管模式边界 | LAN `/health` 200、`/v1/models` 200；LAN `/admin/api/stats` **403**；回环 admin 200 | `OMNIGATE_PORT=8803 node scripts/share.mjs` | 局域网只能调用 API，不能改配置/签 Key |
 | 跨站防护 | `Origin: https://evil.example` 访问管理 API → **403**，管理响应无 `access-control-allow-origin`；`/health` 仍保留 `*` | suite 安全用例 | 修复 v0.3 审查阻断项 1 |
 | Gemini 流式工具 | `tool_start + tool_delta` 合并后发出完整 `functionCall.args`（中文参数实测不丢） | suite 单元用例 | 修复审查阻断项 5 |
-| Windows 安装包 v0.3.1 | 构建 exit 0；Setup/启动器/卸载器均标记 Medium 完整性并断言；静默安装到 C 盘 `%TEMP%\og-v031-final` 与 D 盘 `D:\Programs\OmniGate-v031-final` 均 exit 0，启动后 `/health` ok、`--stop` exit 0 | `npm run build:installer` / `OmniGate-Setup-0.3.1.exe --silent --dir=...` | Setup sha256 `f7fc2e7f…` / Portable `2c466c3a…`，见 `dist/SHA256SUMS.txt` |
+| Windows 安装包 v0.3.1 | 构建 exit 0；Setup/启动器/卸载器均标记 Medium 完整性并断言；静默安装到 C 盘 `%TEMP%\og-v031-final` 与 D 盘 `D:\Programs\Gate33-v031-final` 均 exit 0，启动后 `/health` ok、`--stop` exit 0 | `npm run build:installer` / `Gate33-Setup-0.3.1.exe --silent --dir=...` | Setup sha256 `f7fc2e7f…` / Portable `2c466c3a…`，见 `dist/SHA256SUMS.txt` |
 
 v0.3 关键变化：智能路由（硬过滤 + 复杂度分档 + 可解释头/账本）、首启 3 步向导与双 Tab 快速接入、10 项体检/建议/9 类客户端片段 API、七页新控制台、Host 白名单 + CSP + 管理 API 跨站拦截、路由决策落库（`route_json/strategy`）。
 
@@ -209,15 +209,15 @@ v0.3 关键变化：智能路由（硬过滤 + 复杂度分档 + 可解释头/�
 
 ### 0b. v0.3.1 安装修复（2026-11-22）
 
-用户运行 0.3.0 安装包报 `System.UnauthorizedAccessException`（目标目录 `%LOCALAPPDATA%\Programs\OmniGate`）。排查确认不是目录 ACL：用 csc 从项目工作区编译的最小写测试 exe 对 C 盘临时目录和 D 盘 Programs 都报同样错误；`icacls` 显示工作区与构建出的 setup 带 `Mandatory Label\Low Mandatory Level`，而 PowerShell/Node 以 Medium 完整性可正常 `mkdir`。对测试 exe 执行 `icacls ... /setintegritylevel Medium` 后同一程序写入成功，根因坐实。
+用户运行 0.3.0 安装包报 `System.UnauthorizedAccessException`（目标目录 `%LOCALAPPDATA%\Programs\Gate33`）。排查确认不是目录 ACL：用 csc 从项目工作区编译的最小写测试 exe 对 C 盘临时目录和 D 盘 Programs 都报同样错误；`icacls` 显示工作区与构建出的 setup 带 `Mandatory Label\Low Mandatory Level`，而 PowerShell/Node 以 Medium 完整性可正常 `mkdir`。对测试 exe 执行 `icacls ... /setintegritylevel Medium` 后同一程序写入成功，根因坐实。
 
-修复：构建脚本对 stage 的 `OmniGate.exe`、`uninstall.exe` 及最终 Setup 执行 `/setintegritylevel Medium` 并断言输出不含 Low；安装器在建目录失败时给出「低完整性/安全软件」中文提示并写 `install-trace.log`，不再直接抛原始堆栈；版本号升到 0.3.1。
+修复：构建脚本对 stage 的 `Gate33.exe`、`uninstall.exe` 及最终 Setup 执行 `/setintegritylevel Medium` 并断言输出不含 Low；安装器在建目录失败时给出「低完整性/安全软件」中文提示并写 `install-trace.log`，不再直接抛原始堆栈；版本号升到 0.3.1。
 
 | 验证项 | 结果 |
 |---|---|
 | 构建完整性 | `integrity=Medium` 三项；`npm run build:installer` exit 0 |
 | C 盘静默安装 | `--silent --dir=%TEMP%\og-v031-final` exit 0；`app\src\server.mjs`、`app\runtime\node.exe`、启动器、卸载器齐全 |
-| D 盘静默安装 | `--silent --dir=D:\Programs\OmniGate-v031-final` exit 0；同样文件齐全 |
+| D 盘静默安装 | `--silent --dir=D:\Programs\Gate33-v031-final` exit 0；同样文件齐全 |
 | 安装后启动 | 启动器 `--no-open` 退出码 0；`/health` 返回 `ok:true`；数据目录生成 `providers.json`/`omnigate.db`/`server.log`；`--stop` exit 0 |
 | 产物哈希 | Setup `f7fc2e7fa87114c38378773dd48debf8863ba52e5404febd7ae3b83f064f8b91`；Portable `2c466c3a7a28f972494afda93f18c935a74a5cc8ebfe7b2fa8f748c921124732` |
 
@@ -334,7 +334,7 @@ v0.3 关键变化：智能路由（硬过滤 + 复杂度分档 + 可解释头/�
 
 ```
 ok  mock 上游就绪
-ok  OmniGate 进程启动并响应 /health
+ok  Gate33 进程启动并响应 /health
 ok  health 报告供应商数量  {"ok":true,"providers":2,...}
 ok  /v1/models 列出别名与模型
 ok  控制台首页返回 HTML
@@ -545,26 +545,26 @@ node .tmp/real-freepool.mjs      # 启网关 8796 → free/auto 真实请求 →
 
 | 产物 | 大小 | SHA-256 |
 |---|---|---|
-| `dist/OmniGate-Setup-0.2.0.exe` | 32.8 MB | `285152f73a973528…`（完整值见 `dist/SHA256SUMS.txt`） |
-| `dist/OmniGate-0.2.0-portable.zip` | 32.7 MB | `8598851567036a03…` |
+| `dist/Gate33-Setup-0.2.0.exe` | 32.8 MB | `285152f73a973528…`（完整值见 `dist/SHA256SUMS.txt`） |
+| `dist/Gate33-0.2.0-portable.zip` | 32.7 MB | `8598851567036a03…` |
 
 **安装（静默模式，安装到工作区内的测试目录）**
 
 - 命令：`OMNIGATE_INSTALL_DIR=<测试目录> dist/OmniGate-Setup-0.2.0.exe /S` → 退出码 0。
-- 进度日志（`install-trace.log`）：`boot args=--silent` → `install: 25/29 (65%)` → `29/29 (75%)` → 快捷方式 → 卸载信息 → `install: done`，**用时 2.2 秒，落地 37 个文件**（含 `OmniGate.exe`、`uninstall.exe`、`app\src\server.mjs`、`app\runtime\node.exe`）。
-- 桌面快捷方式实测创建成功：`%USERPROFILE%\Desktop\OmniGate.lnk`（2088 字节）。
+- 进度日志（`install-trace.log`）：`boot args=--silent` → `install: 25/29 (65%)` → `29/29 (75%)` → 快捷方式 → 卸载信息 → `install: done`，**用时 2.2 秒，落地 37 个文件**（含 `Gate33.exe`、`uninstall.exe`、`app\src\server.mjs`、`app\runtime\node.exe`）。
+- 桌面快捷方式实测创建成功：`%USERPROFILE%\Desktop\Gate33.lnk`（2088 字节）。
 
 **安装后启动（真实调用，不是 mock）**
 
 | 检查 | 结果 |
 |---|---|
-| `OmniGate.exe --no-open` | 4 秒内 `GET /health` → `{"ok":true,"providers":2,...}` |
+| `Gate33.exe --no-open` | 4 秒内 `GET /health` → `{"ok":true,"providers":2,...}` |
 | `GET /admin/api/guide` | 17,743 字节，`total: 17` 家平台指引 |
 | `GET /v1/models` | 列出 `free/auto`、`free/smart`、`free/fast`、`auto`、`fast` … |
 | `GET /` | 控制台 HTML 含「接入指引」 |
 | 数据落点 | `<安装目录>\data\`（`providers.json` / `omnigate.db` / `server.log` / `server.pid`） |
 | 未配 Key 时对话 | `model=auto` 返回 `UPSTREAM_FAILED`，逐条说明 `missing api key for provider "modelscope"/"sensenova"` —— **这是正确行为**：构建脚本会把模板里的 Key 剥离，安装包不携带任何人的 Key |
-| `OmniGate.exe --stop` | 之后 `GET /health` → 000（无进程监听） |
+| `Gate33.exe --stop` | 之后 `GET /health` → 000（无进程监听） |
 
 **卸载**
 
@@ -572,7 +572,7 @@ node .tmp/real-freepool.mjs      # 启网关 8796 → free/auto 真实请求 →
 
 **便携版**
 
-- 解压 `dist/OmniGate-0.2.0-portable.zip` → `OmniGate.exe --no-open` 4 秒内 `/health` ok → 数据写在解压目录 `data\` → `--stop` 后 000。
+- 解压 `dist/Gate33-0.2.0-portable.zip` → `Gate33.exe --no-open` 4 秒内 `/health` ok → 数据写在解压目录 `data\` → `--stop` 后 000。
 
 **载荷安全与完整性**
 
@@ -582,7 +582,7 @@ node .tmp/real-freepool.mjs      # 启网关 8796 → free/auto 真实请求 →
 **诚实说明（本机验证边界）**
 
 
-> 构建这个安装包的沙箱里，子进程只被允许写工作区与桌面：实测 `%TEMP%`、`%LOCALAPPDATA%`、`%LOCALAPPDATA%\Programs`、`Documents` 与注册表写入全部返回「访问被拒绝」。因此「默认安装到 `%LOCALAPPDATA%\Programs\OmniGate`」「写开始菜单快捷方式」「登记卸载信息」这三步在本机走的是**降级分支**：`install-warnings.log` 里记录 `warn: 开始菜单快捷方式跳过… 访问被拒绝` 与 `warn: 卸载登记跳过（不影响使用）… 访问被拒绝`，安装本身照常完成（exit 0）。在正常用户桌面上这三步会走成功分支；界面版安装器已实际弹出过（窗口标题「OmniGate 安装程序 0.2.0」），但当时机器处于锁屏，无法截图留证。
+> 构建这个安装包的沙箱里，子进程只被允许写工作区与桌面：实测 `%TEMP%`、`%LOCALAPPDATA%`、`%LOCALAPPDATA%\Programs`、`Documents` 与注册表写入全部返回「访问被拒绝」。因此「默认安装到 `%LOCALAPPDATA%\Programs\Gate33`」「写开始菜单快捷方式」「登记卸载信息」这三步在本机走的是**降级分支**：`install-warnings.log` 里记录 `warn: 开始菜单快捷方式跳过… 访问被拒绝` 与 `warn: 卸载登记跳过（不影响使用）… 访问被拒绝`，安装本身照常完成（exit 0）。在正常用户桌面上这三步会走成功分支；界面版安装器已实际弹出过（窗口标题「Gate33 安装程序 0.2.0」），但当时机器处于锁屏，无法截图留证。
 
 ---
 ## 3. 并发压测

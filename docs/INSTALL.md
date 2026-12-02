@@ -1,6 +1,6 @@
 # 安装与首次使用（Windows）
 
-> 目标读者：只想把 OmniGate 装到电脑上、把几个平台的免费额度用起来的人。全程不需要管理员权限，不需要自己装 Node.js，不需要 Git。
+> 目标读者：只想把 Gate33 装到电脑上、把几个平台的免费额度用起来的人。全程不需要管理员权限，不需要自己装 Node.js，不需要 Git。
 
 ## 一、系统要求
 
@@ -14,9 +14,9 @@
 
 ## 二、方式 A：用安装包（推荐）
 
-1. 双击 `dist/OmniGate-Setup-0.3.2.exe`。
+1. 双击 `dist/Gate33-Setup-0.3.2.exe`。
 2. 如果弹出 Windows SmartScreen 的「Windows 已保护你的电脑」，点 **更多信息 → 仍要运行**（安装包没有代码签名证书，这是正常提示）。
-3. 确认安装位置（默认 `%LOCALAPPDATA%\Programs\OmniGate`），勾选「创建桌面快捷方式」「安装完成后立即启动」。
+3. 确认安装位置（默认 `%LOCALAPPDATA%\Programs\Gate33`），勾选「创建桌面快捷方式」「安装完成后立即启动」。
 4. 点 **开始安装**，等进度条走到 100%（约 5–15 秒）。
 5. 首次启动会自动拉起本地网关并打开控制台窗口（Edge/Chrome 的应用窗口）。
 
@@ -24,17 +24,17 @@
 
 | 位置 | 内容 |
 | --- | --- |
-| `%LOCALAPPDATA%\Programs\OmniGate` | 程序本体：`OmniGate.exe`（启动器）、`app\`（网关 + 内置 node）、`uninstall.exe` |
+| `%LOCALAPPDATA%\Programs\Gate33` | 程序本体：`Gate33.exe`（启动器）、`app\`（网关 + 内置 node）、`uninstall.exe` |
 | `%LOCALAPPDATA%\OmniGate` | 你的数据：`providers.json`（供应商与 Key）、`omnigate.db`（调用记录）、`server.log`、浏览器配置 |
-| 桌面 / 开始菜单 | `OmniGate` 快捷方式 |
-| 设置 → 应用 | 「OmniGate」条目，可直接卸载 |
+| 桌面 / 开始菜单 | `Gate33` 快捷方式 |
+| 设置 → 应用 | 「Gate33」条目，可直接卸载 |
 
 如果所在环境不允许写 `%LOCALAPPDATA%`（极少数受管控的机器），安装器会自动把数据目录回退到 `<安装目录>\data`，并在安装目录留下 `install-warnings.log` 说明跳过了哪一步，功能不受影响。
 
 ## 三、方式 B：便携版（解压即用）
 
-1. 把 `dist/OmniGate-0.3.2-portable.zip` 解压到任意目录（U 盘也行）。
-2. 双击 `OmniGate.exe`（或 `start.cmd`）。
+1. 把 `dist/Gate33-0.3.2-portable.zip` 解压到任意目录（U 盘也行）。
+2. 双击 `Gate33.exe`（或 `start.cmd`）。
 3. 数据就落在解压目录的 `data\` 下，随文件夹一起搬走。
 
 便携版不写注册表、不建快捷方式、不进「设置 → 应用」；不用了就整个目录删掉。
@@ -64,15 +64,15 @@ API Key 填什么：默认没有开启鉴权，随便填一个非空字符串（
 
 | 操作 | 做法 |
 | --- | --- |
-| 启动 | 双击桌面 `OmniGate`（已在跑就只打开控制台窗口） |
-| 停止 | 任务管理器结束 `node.exe`，或命令行执行 `"%LOCALAPPDATA%\Programs\OmniGate\OmniGate.exe" --stop` |
-| 查状态 | `OmniGate.exe --status`（在跑返回 0，没跑返回 3） |
+| 启动 | 双击桌面 `Gate33`（已在跑就只打开控制台窗口） |
+| 停止 | 任务管理器结束 `node.exe`，或命令行执行 `"%LOCALAPPDATA%\Programs\Gate33\Gate33.exe" --stop` |
+| 查状态 | `Gate33.exe --status`（在跑返回 0，没跑返回 3） |
 | 开机自启 | 把桌面快捷方式复制到 `shell:startup` 目录（当前用户启动项） |
 
 ## 七、卸载
 
-- 常规：设置 → 应用 → OmniGate → 卸载。
-- 或者运行 `%LOCALAPPDATA%\Programs\OmniGate\uninstall.exe`。
+- 常规：设置 → 应用 → Gate33 → 卸载。
+- 或者运行 `%LOCALAPPDATA%\Programs\Gate33\uninstall.exe`。
 - 卸载时会问「保留配置与调用记录」：勾着就只删程序，重装后 Key 和记录还在；去掉勾就一起清掉。
 
 ## 八、命令行参数（给批量部署用）
@@ -89,7 +89,7 @@ API Key 填什么：默认没有开启鉴权，随便填一个非空字符串（
 
 ```bat
 set OMNIGATE_INSTALL_DIR=D:\Apps\OmniGate
-OmniGate-Setup-0.3.2.exe /S
+Gate33-Setup-0.3.2.exe /S
 ```
 
 ## 九、常见问题
@@ -97,15 +97,15 @@ OmniGate-Setup-0.3.2.exe /S
 | 现象 | 处理 |
 | --- | --- |
 | 双击没反应 | 看 `%LOCALAPPDATA%\OmniGate\server.log`；若是端口被占，用 `OMNIGATE_PORT` 换一个 |
-| 安装时报 UnauthorizedAccessException（路径在 AppData/Programs） | 旧 0.3.0 包可能被 Windows 标记为低完整性；直接用 0.3.2，或对旧包执行 `icacls "OmniGate-Setup-0.3.0.exe" /setintegritylevel Medium` 后再运行 |
+| 安装时报 UnauthorizedAccessException（路径在 AppData/Programs） | 旧 0.3.0 包可能被 Windows 标记为低完整性；直接用 0.3.2，或对旧包执行 `icacls "Gate33-Setup-0.3.0.exe" /setintegritylevel Medium` 后再运行 |
 | 接入平台后想改 Key / 地址 / 模型 | 「提供商」页对应行点「编辑」，自动回填；Key 留空=保留原 Key，填新值=替换；「快速接入」已接入卡片也有「改地址 / 模型」直达 |
 | 控制台打不开 | 手动访问 `http://127.0.0.1:8787`；确认没杀毒软件拦住 `node.exe` |
 | 保存 Key 后仍报 missing api key | 检查 Key 是否带平台前缀、是否多了空格；「额度与用量」里该平台应显示已配置 |
 | 调用返回 429 / 冷却 | 免费额度被限流，网关会自动换下一家；「额度与用量」里能看到每家的冷却倒计时，日志详情里有被排除的候选与原因 |
-| 想彻底重来 | 退出程序，删掉 `%LOCALAPPDATA%\OmniGate`，重新启动即可 |
+| 想彻底重来 | 退出程序，删掉 `%LOCALAPPDATA%\Gate33`，重新启动即可 |
 
 ## 十、边界（请先读这一段）
 
-- OmniGate 只做**本机协议转换 + 调度**，所有模型调用都是你自己账号的官方额度，不破解任何客户端、不共享他人账号、不绕过平台限流。
+- Gate33 只做**本机协议转换 + 调度**，所有模型调用都是你自己账号的官方额度，不破解任何客户端、不共享他人账号、不绕过平台限流。
 - 免费额度是平台给的试用额度，随时可能调整；本程序不承诺「无限量」，也不做多账号刷额度。
 - 网关默认只监听 127.0.0.1；要给别人用请自行加反代、鉴权和网络隔离，并承担相应责任。

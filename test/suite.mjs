@@ -487,7 +487,7 @@ async function run() {
     assert.equal(r.status, 200);
     assert.match(r.headers.get('content-type'), /text\/html/);
     const t = await r.text();
-    assert.match(t, /OmniGate/);
+    assert.match(t, /(Gate33|OmniGate)/);
     assert.match(t, /快速接入/);
     assert.match(t, /提供商/);
     assert.match(t, /分析与额度/);

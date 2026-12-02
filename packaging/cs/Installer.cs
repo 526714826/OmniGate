@@ -71,7 +71,7 @@ namespace OmniGate
         private static void BuildUi(string forceDir)
         {
             form = new Form();
-            form.Text = "OmniGate 安装程序 " + Common.Version;
+            form.Text = "Gate33 安装程序 " + Common.Version;
             form.StartPosition = FormStartPosition.CenterScreen;
             form.FormBorderStyle = FormBorderStyle.FixedSingle;
             form.MaximizeBox = false;
@@ -79,7 +79,7 @@ namespace OmniGate
             form.BackColor = Color.White;
 
             Label title = new Label();
-            title.Text = "OmniGate · 本地 AI 模型网关";
+            title.Text = "Gate33 · 本地 AI 模型网关";
             title.Font = new Font("Microsoft YaHei UI", 15F, FontStyle.Bold);
             title.ForeColor = Color.FromArgb(76, 29, 149);
             title.SetBounds(24, 20, 500, 34);
@@ -109,7 +109,7 @@ namespace OmniGate
                 FolderBrowserDialog dlg = new FolderBrowserDialog();
                 dlg.Description = "选择安装目录";
                 dlg.SelectedPath = dirBox.Text;
-                if (dlg.ShowDialog() == DialogResult.OK) dirBox.Text = Path.Combine(dlg.SelectedPath, "OmniGate");
+                if (dlg.ShowDialog() == DialogResult.OK) dirBox.Text = Path.Combine(dlg.SelectedPath, "Gate33");
             };
             form.Controls.Add(browse);
 
@@ -250,18 +250,18 @@ namespace OmniGate
             try { File.Delete(payload); } catch { }
 
             progress("正在创建快捷方式…", 82);
-            string launcherExe = Path.Combine(targetDir, "OmniGate.exe");
+            string launcherExe = Path.Combine(targetDir, "Gate33.exe");
             string uninstallerExe = Path.Combine(targetDir, "uninstall.exe");
             if (File.Exists(launcherExe))
             {
                 if (desktop)
                 {
-                    try { Common.CreateShortcut(Common.DesktopLink, launcherExe, "", targetDir, launcherExe, "OmniGate 本地 AI 模型网关"); }
+                    try { Common.CreateShortcut(Common.DesktopLink, launcherExe, "", targetDir, launcherExe, "Gate33 本地 AI 模型网关"); }
                     catch (Exception ex) { warnings.Add("桌面快捷方式跳过：" + ex.Message); }
                 }
                 if (startMenu)
                 {
-                    try { Common.CreateShortcut(Common.StartMenuLink, launcherExe, "", targetDir, launcherExe, "OmniGate 本地 AI 模型网关"); }
+                    try { Common.CreateShortcut(Common.StartMenuLink, launcherExe, "", targetDir, launcherExe, "Gate33 本地 AI 模型网关"); }
                     catch (Exception ex) { warnings.Add("开始菜单快捷方式跳过：" + ex.Message); }
                 }
             }
@@ -273,11 +273,11 @@ namespace OmniGate
 
             if (launchAfter)
             {
-                progress("正在启动 OmniGate…", 96);
+                progress("正在启动 Gate33…", 96);
                 try
                 {
                     ProcessStartInfo psi = new ProcessStartInfo();
-                    psi.FileName = Path.Combine(targetDir, "OmniGate.exe");
+                    psi.FileName = Path.Combine(targetDir, "Gate33.exe");
                     psi.WorkingDirectory = targetDir;
                     psi.UseShellExecute = false;
                     Process.Start(psi);

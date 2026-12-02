@@ -73,7 +73,9 @@ try {
 
   const ui = await fetch(BASE + '/');
   const uiText = await ui.text();
-  check('控制台首页返回 HTML（新版产品化控制台）', ui.ok && ['OmniGate', '快速接入', '分析与额度', '请求日志', '上游密钥', '调试台', '设置与备份'].every((s) => uiText.includes(s)));
+  // 产品名 2026-12 由 OmniGate 改为 Gate33（显示层），断言两者皆可
+  const BRAND_OK = (s) => uiText.includes('Gate33') || uiText.includes('OmniGate');
+  check('控制台首页返回 HTML（新版产品化控制台）', ui.ok && BRAND_OK() && ['快速接入', '分析与额度', '请求日志', '上游密钥', '调试台', '设置与备份'].every((s) => uiText.includes(s)));
 
   // 内联脚本必须能被解析：防止模板字符串转义被写坏后"页面能开、按钮全废"
   let uiScriptOk = false;
