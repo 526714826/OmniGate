@@ -900,7 +900,7 @@ input::placeholder,textarea::placeholder{color:#6b7285}
           <option value="en">English</option>
         </select>
       </div>
-      <div class="ver"><span id="verText">Gate33 v0.9.2</span> · 零依赖 · 单文件控制台</div>
+      <div class="ver"><span id="verText">Gate33</span> · 零依赖 · 单文件控制台</div>
       <div class="ver" style="margin-top:6px">作者 看月亮的三十三 · MIT License · 著作权归作者所有</div>
     </div>
   </aside>
@@ -4208,4 +4208,24 @@ window.__OG_EN_B64__ = "eyLmr4/kuKrlubPlj7Dkv53lrZjkuIDku73lnLDlnYDkuI4gS2V544CC
 })();
 </script>
 
+
+<script id="og-version-sync">
+/* 版本号运行时同步：向服务端要真实版本，避免 UI 写死导致与后端不一致 */
+(function () {
+  'use strict';
+  function paint() {
+    var el = document.getElementById('verText');
+    if (!el) return;
+    fetch('/api/version', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && j.version) el.textContent = 'Gate33 v' + j.version;
+      })
+      .catch(function () { /* 拉不到就保留静态文本 */ });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', paint);
+  } else { paint(); }
+})();
+</script>
 </body></html>

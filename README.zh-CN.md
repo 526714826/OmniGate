@@ -22,8 +22,8 @@
 
 | 想做的事 | 用哪个 | 怎么做 |
 |---|---|---|
-| 像普通软件一样装上 | `dist/Gate33-Setup-0.3.2.exe`（32.8 MB） | 双击 → 下一步 → 装完自动打开控制台。免管理员，内置 Node 运行时 |
-| 不装、放 U 盘里跑 | `dist/Gate33-0.3.2-portable.zip`（32.8 MB） | 解压即用，数据留在解压目录 `data\` |
+| 像普通软件一样装上 | `dist/Gate33-Setup-<version>.exe`（32.8 MB） | 双击 → 下一步 → 装完自动打开控制台。免管理员，内置 Node 运行时 |
+| 不装、放 U 盘里跑 | `dist/Gate33-<version>-portable.zip`（32.8 MB） | 解压即用，数据留在解压目录 `data\` |
 | 从源码跑（改代码用） | 本仓库 | `node src/server.mjs`，见第 3 节 |
 | 重新打安装包 | `packaging/build-installer.mjs` | `npm run build:installer`，产物在 `dist/` |
 | 校验下载 | `dist/SHA256SUMS.txt` | `sha256sum -c SHA256SUMS.txt`；哈希以该文件为准（构建时生成） |

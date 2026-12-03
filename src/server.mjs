@@ -31,7 +31,13 @@ import { FreeNodes, toProviderConfig as freeNodeToProvider, applyFreeNodeBody, a
 import { createAdminApi } from './adminapi.mjs';
 import * as clientsync from './clientsync.mjs';
 
-export const VERSION = '0.9.2';
+// 版本号单一事实源：读取 package.json，避免多处手写漂移。
+// 注意：本文件顶部是 `import fs from 'node:fs'`（默认导入），
+// 所以这里必须写 fs.readFileSync，不能直接写 readFileSync。
+const PKG = JSON.parse(
+  fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')
+);
+export const VERSION = String(PKG.version || '0.0.0');
 import { getCompressionConfig, compressMessages } from './compression.mjs';
 import { getGuardrails, inspectRequest, inspectResponse } from './guardrails.mjs';
 import {

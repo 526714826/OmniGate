@@ -14,7 +14,7 @@
 
 ## 二、方式 A：用安装包（推荐）
 
-1. 双击 `dist/Gate33-Setup-0.3.2.exe`。
+1. 双击 `dist/Gate33-Setup-<version>.exe`。
 2. 如果弹出 Windows SmartScreen 的「Windows 已保护你的电脑」，点 **更多信息 → 仍要运行**（安装包没有代码签名证书，这是正常提示）。
 3. 确认安装位置（默认 `%LOCALAPPDATA%\Programs\Gate33`），勾选「创建桌面快捷方式」「安装完成后立即启动」。
 4. 点 **开始安装**，等进度条走到 100%（约 5–15 秒）。
@@ -33,7 +33,7 @@
 
 ## 三、方式 B：便携版（解压即用）
 
-1. 把 `dist/Gate33-0.3.2-portable.zip` 解压到任意目录（U 盘也行）。
+1. 把 `dist/Gate33-<version>-portable.zip` 解压到任意目录（U 盘也行）。
 2. 双击 `Gate33.exe`（或 `start.cmd`）。
 3. 数据就落在解压目录的 `data\` 下，随文件夹一起搬走。
 
@@ -89,7 +89,7 @@ API Key 填什么：默认没有开启鉴权，随便填一个非空字符串（
 
 ```bat
 set OMNIGATE_INSTALL_DIR=D:\Apps\OmniGate
-Gate33-Setup-0.3.2.exe /S
+Gate33-Setup-<version>.exe /S
 ```
 
 ## 九、常见问题
@@ -97,7 +97,7 @@ Gate33-Setup-0.3.2.exe /S
 | 现象 | 处理 |
 | --- | --- |
 | 双击没反应 | 看 `%LOCALAPPDATA%\OmniGate\server.log`；若是端口被占，用 `OMNIGATE_PORT` 换一个 |
-| 安装时报 UnauthorizedAccessException（路径在 AppData/Programs） | 旧 0.3.0 包可能被 Windows 标记为低完整性；直接用 0.3.2，或对旧包执行 `icacls "Gate33-Setup-0.3.0.exe" /setintegritylevel Medium` 后再运行 |
+| 安装时报 UnauthorizedAccessException（路径在 AppData/Programs） | 旧 0.3.0 包可能被 Windows 标记为低完整性；直接用 0.3.2，或对旧包执行 `icacls "Gate33-Setup-<old-version>.exe" /setintegritylevel Medium` 后再运行 |
 | 接入平台后想改 Key / 地址 / 模型 | 「提供商」页对应行点「编辑」，自动回填；Key 留空=保留原 Key，填新值=替换；「快速接入」已接入卡片也有「改地址 / 模型」直达 |
 | 控制台打不开 | 手动访问 `http://127.0.0.1:8787`；确认没杀毒软件拦住 `node.exe` |
 | 保存 Key 后仍报 missing api key | 检查 Key 是否带平台前缀、是否多了空格；「额度与用量」里该平台应显示已配置 |
